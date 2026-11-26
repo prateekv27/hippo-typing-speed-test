@@ -59,7 +59,7 @@ h1 svg {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Login Form */
+
 #login-section {
   background: var(--cardBg);
   padding: 28px;
@@ -127,7 +127,6 @@ h1 svg {
   color: #111;
 }
 
-/* Game Header & Timer Modes */
 #header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -171,7 +170,6 @@ button:hover {
   font-weight: bold;
 }
 
-/* Game Area */
 div#game {
   line-height: 35px;
   height: 105px;

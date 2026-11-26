@@ -86,7 +86,7 @@ function showLogin() {
 }
 
 loginForm.addEventListener('submit', (e) => {
-  e.preventDefault(); // Stops page reload so JS handles everything
+  e.preventDefault(); 
 
   if (validateForm()) {
     const username = usernameInput.value.trim();

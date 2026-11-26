@@ -48,7 +48,6 @@ function newGame() {
     wordsEl.innerHTML = '';
     wordsEl.style.marginTop = '0px';
 
-    // Generate 300 words so 90s mode never runs out
     for (let i = 0; i < 300; i++) {
         wordsEl.innerHTML += formatWord(randomWord());
     }
@@ -74,7 +73,6 @@ function getWpm() {
         return incorrectLetters.length === 0 && correctLetters.length === letters.length;
     });
 
-    // Automatically scales WPM for 30s, 60s, or 90s
     return Math.round((correctWords.length / gameTime) * 60000);
 }
 
@@ -85,7 +83,6 @@ function gameOver() {
     document.getElementById('info').innerHTML = `WPM: ${result}`;
 }
 
-// Timer Mode Buttons (30s, 60s, 90s)
 document.querySelectorAll('.time-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.time-btn').forEach((b) => b.classList.remove('active'));
@@ -95,7 +92,6 @@ document.querySelectorAll('.time-btn').forEach((btn) => {
     });
 });
 
-// Prevent Space from scrolling the page when focused on the game
 document.getElementById('game').addEventListener('keydown', (ev) => {
     if (ev.key === ' ') {
         ev.preventDefault();
