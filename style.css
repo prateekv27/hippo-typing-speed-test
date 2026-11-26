@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Mono&display=swap');
+
+:root {
+  --bgColor: #333;
+  --cardBg: #2a2a2a;
+  --textPrimary: #fff;
+  --textSecondary: #666;
+  --primaryColor: #fd4;
+  --errorColor: #f55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bgColor);
+  color: var(--textPrimary);
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+main {
+  width: 650px;
+  max-width: 92vw;
+  margin: 50px auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: var(--primaryColor);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+h1 svg {
+  width: 40px;
+  fill: var(--primaryColor);
+}
+
+#user-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Login Form */
+#login-section {
+  background: var(--cardBg);
+  padding: 28px;
+  border-radius: 10px;
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+#login-section h2 {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  color: var(--primaryColor);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: #3d3d3d;
+  color: var(--textPrimary);
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--primaryColor);
+}
+
+.form-group input.input-error {
+  border-color: var(--errorColor);
+}
+
+.error-msg {
+  display: block;
+  color: var(--errorColor);
+  font-size: 0.82rem;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+#loginBtn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--primaryColor);
+  color: #222;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+#loginBtn:hover {
+  background: #ffe875;
+  color: #111;
+}
+
+/* Game Header & Timer Modes */
+#header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: 20px 6px 30px;
+  align-items: center;
+  gap: 10px;
+}
+
+#info {
+  color: var(--primaryColor);
+}
+
+#time-modes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+#buttons {
+  text-align: right;
+}
+
+button {
+  background: rgba(255, 255, 255, 0.15);
+  border: 0;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 6px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--textPrimary);
+}
+
+.time-btn.active {
+  background: var(--primaryColor);
+  color: #222;
+  font-weight: bold;
+}
+
+/* Game Area */
+div#game {
+  line-height: 35px;
+  height: 105px;
+  overflow: hidden;
+  position: relative;
+}
+
+div#game:focus {
+  outline: 0;
+}
+
+#words {
+  filter: blur(5px);
+  color: var(--textSecondary);
+  transition: margin-top 0.15s ease;
+}
+
+#game:focus #words {
+  filter: blur(0);
+}
+
+#focus-error {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  padding-top: 35px;
+  cursor: pointer;
+}
+
+#game:focus #focus-error {
+  display: none;
+}
+
+div.word {
+  display: inline-block;
+  font-family: 'Roboto Mono', monospace;
+  margin: 0 5px;
+}
+
+.letter.correct {
+  color: #fff;
+}
+
+.letter.incorrect {
+  color: var(--errorColor);
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+#cursor {
+  display: none;
+  width: 2px;
+  height: 1.6rem;
+  background: var(--primaryColor);
+  position: fixed;
+  animation: blink 0.8s infinite;
+  pointer-events: none;
+}
+
+#game:focus #cursor {
+  display: block;
+}
+
+#game.over #words {
+  opacity: 0.5;
+  filter: blur(0);
+}
+
+#game.over:focus #cursor,
+#game.over #focus-error {
+  display: none;
+}

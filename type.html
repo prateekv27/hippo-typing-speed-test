@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HippoType</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <div id="top-bar">
+      <h1>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" aria-hidden="true">
+          <path d="M512 96c-38.4 0-72.4 18.8-93.3 47.7C391.3 116.5 352.9 96 309.3 96H208C128.5 96 64 160.5 64 240v48c0 17.7-14.3 32-32 32s-32-14.3-32-32v-48c0-17.7 14.3-32 32-32s32 14.3 32 32v16c0 6.1.4 12.1 1.1 18C68.9 354.5 96 394.8 96 448v32c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-32h128v32c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-49.8c36.7-16.8 64.6-50.6 74-91.8 4.4.4 8.9.6 13.4.6h48c44.2 0 80-35.8 80-80v-32c0-70.7-57.3-128-128-128h-3.4zm48 144c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24z"/>
+        </svg>
+        HippoType
+      </h1>
+      <div id="user-bar" class="hidden">
+        <span id="welcome-user"></span>
+        <button id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section id="login-section">
+      <h2>Login to Start Typing</h2>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="e.g. prateek_07" autocomplete="off" />
+          <small class="error-msg" id="usernameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="text" id="email" placeholder="e.g. student@college.edu" autocomplete="off" />
+          <small class="error-msg" id="emailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Min 6 chars & 1 number" />
+          <small class="error-msg" id="passwordError"></small>
+        </div>
+
+        <button type="submit" id="loginBtn">Start Game</button>
+      </form>
+    </section>
+
+    <section id="game-section" class="hidden">
+      <div id="header">
+        <div id="info">30</div>
+        <div id="time-modes">
+          <button class="time-btn active" data-time="30" type="button">30s</button>
+          <button class="time-btn" data-time="60" type="button">60s</button>
+          <button class="time-btn" data-time="90" type="button">90s</button>
+        </div>
+        <div id="buttons">
+          <button id="newGameBtn" type="button">New game</button>
+        </div>
+      </div>
+
+      <div id="game" tabindex="0">
+        <div id="words"></div>
+        <div id="cursor"></div>
+        <div id="focus-error">Click here to focus</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="typing.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
