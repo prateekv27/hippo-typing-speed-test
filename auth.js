@@ -4,11 +4,9 @@ const gameSection = document.getElementById('game-section');
 const userBar = document.getElementById('user-bar');
 const welcomeUser = document.getElementById('welcome-user');
 const logoutBtn = document.getElementById('logoutBtn');
-
 const usernameInput = document.getElementById('username');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
-
 const usernameError = document.getElementById('usernameError');
 const emailError = document.getElementById('emailError');
 const passwordError = document.getElementById('passwordError');
@@ -25,12 +23,9 @@ function clearError(inputEl, errorEl) {
 
 function validateForm() {
   let isValid = true;
-
   const username = usernameInput.value.trim();
   const email = emailInput.value.trim();
   const password = passwordInput.value;
-
-
   const usernameRegex = /^[a-zA-Z0-9_]{3,16}$/;
   if (username === '') {
     setError(usernameInput, usernameError, 'Username is required.');
@@ -78,7 +73,7 @@ function showGame(username) {
 }
 
 function showLogin() {
-  clearInterval(window.timer);
+  clearInterval(timer);
   gameSection.classList.add('hidden');
   userBar.classList.add('hidden');
   loginSection.classList.remove('hidden');

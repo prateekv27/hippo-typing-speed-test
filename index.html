@@ -15,6 +15,7 @@
         </svg>
         HippoType
       </h1>
+
       <div id="user-bar" class="hidden">
         <span id="welcome-user"></span>
         <button id="logoutBtn" type="button">Logout</button>
@@ -48,15 +49,25 @@
 
     <section id="game-section" class="hidden">
       <div id="header">
-        <div id="info">30</div>
+        <div id="stats">
+          <div id="info">30</div>
+          <div id="accuracy">Accuracy: 100%</div>
+        </div>
+
         <div id="time-modes">
           <button class="time-btn active" data-time="30" type="button">30s</button>
           <button class="time-btn" data-time="60" type="button">60s</button>
           <button class="time-btn" data-time="90" type="button">90s</button>
         </div>
+
         <div id="buttons">
           <button id="newGameBtn" type="button">New game</button>
         </div>
+      </div>
+
+      <div id="custom-section">
+        <textarea id="customText" placeholder="Enter your own text here..."></textarea>
+        <button id="customBtn" type="button">Start Custom Test</button>
       </div>
 
       <div id="game" tabindex="0">
@@ -64,7 +75,27 @@
         <div id="cursor"></div>
         <div id="focus-error">Click here to focus</div>
       </div>
+
+      <section id="quote-section">
+        <h3>Quotes</h3>
+        <p id="quote-text">Loading quote...</p>
+        <button id="quoteBtn" type="button">New Quote</button>
+      </section>
     </section>
+
+    <footer>
+      <div id="instructions">
+        <p>Tab + Enter - Restart Test</p>
+        <p>Type the words shown on the screen.</p>
+        <p>Space - Move to the next word</p>
+        <p>Backspace - Correct your mistakes</p>
+      </div>
+
+      <div id="footer-text">
+        <p>Made by Prateek</p>
+        <p>© 2026 HippoType. All rights reserved.</p>
+      </div>
+    </footer>
   </main>
 
   <script src="typing.js"></script>

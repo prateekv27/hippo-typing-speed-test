@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Mono&display=swap');
 
+* {
+
+  box-sizing: border-box;
+}
 :root {
   --bgColor: #333;
   --cardBg: #2a2a2a;
@@ -7,10 +11,6 @@
   --textSecondary: #666;
   --primaryColor: #fd4;
   --errorColor: #f55;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 body {
@@ -58,7 +58,6 @@ h1 svg {
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.8);
 }
-
 
 #login-section {
   background: var(--cardBg);
@@ -135,8 +134,19 @@ h1 svg {
   gap: 10px;
 }
 
+#stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 #info {
   color: var(--primaryColor);
+}
+
+#accuracy {
+  color: var(--textSecondary);
+  font-size: 0.85rem;
 }
 
 #time-modes {
@@ -168,6 +178,29 @@ button:hover {
   background: var(--primaryColor);
   color: #222;
   font-weight: bold;
+}
+
+#custom-section {
+  margin-bottom: 25px;
+}
+
+#customText {
+  width: 100%;
+  height: 80px;
+  resize: vertical;
+  background: var(--cardBg);
+  color: white;
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+#customBtn {
+  margin-top: 10px;
+  background: var(--primaryColor);
+  color: #222;
 }
 
 div#game {
@@ -228,11 +261,10 @@ div.word {
   width: 2px;
   height: 1.6rem;
   background: var(--primaryColor);
-  position: fixed;
+  position: absolute;
   animation: blink 0.8s infinite;
   pointer-events: none;
 }
-
 #game:focus #cursor {
   display: block;
 }
@@ -245,4 +277,78 @@ div.word {
 #game.over:focus #cursor,
 #game.over #focus-error {
   display: none;
+}
+
+#quote-section {
+  margin-top: 30px;
+  padding: 15px;
+  background: var(--cardBg);
+  border-radius: 8px;
+}
+
+#quote-section h3 {
+  color: var(--primaryColor);
+  margin-top: 0;
+}
+
+#quote-text {
+  color: var(--textSecondary);
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#quoteBtn {
+  background: var(--primaryColor);
+  color: #222;
+}
+
+footer {
+  margin-top: 40px;
+  border-top: 1px solid #555;
+  padding-top: 20px;
+  color: var(--textSecondary);
+  font-size: 0.9rem;
+}
+
+#instructions p {
+  margin: 8px 0;
+}
+
+#footer-text {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  main {
+    margin: 25px auto;
+  }
+
+  #header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  #stats {
+    align-items: center;
+  }
+
+  #buttons {
+    text-align: center;
+  }
+
+  #time-modes {
+    margin: 10px 0;
+  }
+
+  #top-bar {
+    flex-direction: column;
+    gap: 15px;
+  }
 }
