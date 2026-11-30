@@ -1,15 +1,15 @@
-const loginForm = document.getElementById('loginForm');
-const loginSection = document.getElementById('login-section');
-const gameSection = document.getElementById('game-section');
-const userBar = document.getElementById('user-bar');
-const welcomeUser = document.getElementById('welcome-user');
-const logoutBtn = document.getElementById('logoutBtn');
-const usernameInput = document.getElementById('username');
-const emailInput = document.getElementById('email');
-const passwordInput = document.getElementById('password');
-const usernameError = document.getElementById('usernameError');
-const emailError = document.getElementById('emailError');
-const passwordError = document.getElementById('passwordError');
+const loginForm = document.querySelector('#loginForm');
+const loginSection = document.querySelector('#login-section');
+const gameSection = document.querySelector('#game-section');
+const userBar = document.querySelector('#user-bar');
+const welcomeUser = document.querySelector('#welcome-user');
+const logoutBtn = document.querySelector('#logoutBtn');
+const usernameInput = document.querySelector('#username');
+const emailInput = document.querySelector('#email');
+const passwordInput = document.querySelector('#password');
+const usernameError = document.querySelector('#usernameError');
+const emailError = document.querySelector('#emailError');
+const passwordError = document.querySelector('#passwordError');
 
 function setError(inputEl, errorEl, message) {
   errorEl.textContent = message;
